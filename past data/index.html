@@ -536,6 +536,13 @@ button:active:not(:disabled), .link-btn:active { transform: scale(.98); }
 .info-label { display: block; color: var(--text-3); font-size: 12px; font-weight: 700; }
 .info-val { display: block; font-size: 22px; font-weight: 700; line-height: 1.4; }
 .info-val.ok-val { color: var(--ok); }
+.info-val.ded-val { color: var(--danger); }
+@media (max-width: 480px) {
+  .info-bar { gap: 6px; }
+  .info-item { padding: 10px 8px; border-radius: 14px; }
+  .info-label { font-size: 11px; letter-spacing: -.02em; white-space: nowrap; }
+  .info-val { font-size: 18px; }
+}
 .publish-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; padding: 12px; border-radius: 14px; background: var(--soft); }
 .publish-box .btn-add { flex: 1 1 160px; }
 .publish-status { flex: 1 1 100%; color: var(--text-2); font-size: 13px; font-weight: 700; }
@@ -728,6 +735,7 @@ button.todo-check > span { border-color: #8A919D; }
 .meter-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 14px; }
 .meter-track { height: 10px; overflow: hidden; border-radius: 999px; background: var(--line); }
 .meter-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.meter-note { margin-top: 6px; color: var(--text-2); font-size: 12px; font-weight: 600; line-height: 1.4; }
 .comment-box { margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: var(--tint); }
 .comment-box span { color: var(--accent); font-size: 12px; font-weight: 700; }
 .comment-box p { display: -webkit-box; margin-top: 2px; overflow: hidden; font-size: 14px; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
@@ -1344,6 +1352,7 @@ button.todo-check > span { border-color: #8A919D; }
           <div id="pv-sched-info" class="info-bar" style="display:none">
             <div class="info-item"><span class="info-label">월 목표</span><span class="info-val" id="pv-inf-target">-</span></div>
             <div class="info-item"><span class="info-label">완료</span><span class="info-val ok-val" id="pv-inf-done">-</span></div>
+            <div class="info-item"><span class="info-label">결석차감</span><span class="info-val" id="pv-inf-deducted">-</span></div>
             <div class="info-item"><span class="info-label">잔여</span><span class="info-val" id="pv-inf-remain">-</span></div>
           </div>
           <div class="card">
@@ -1377,6 +1386,7 @@ button.todo-check > span { border-color: #8A919D; }
         <div class="info-bar">
           <div class="info-item"><span class="info-label">월 목표</span><span class="info-val" id="inf-target">-</span></div>
           <div class="info-item"><span class="info-label">완료</span><span class="info-val ok-val" id="inf-done">-</span></div>
+          <div class="info-item"><span class="info-label">결석차감</span><span class="info-val" id="inf-deducted">-</span></div>
           <div class="info-item"><span class="info-label">잔여</span><span class="info-val" id="inf-remain">-</span></div>
         </div>
 
@@ -1591,6 +1601,7 @@ button.todo-check > span { border-color: #8A919D; }
       <div class="info-bar" id="p-sched-info" style="display:none">
         <div class="info-item"><span class="info-label">월 목표</span><span class="info-val" id="p-inf-target">-</span></div>
         <div class="info-item"><span class="info-label">완료</span><span class="info-val ok-val" id="p-inf-done">-</span></div>
+        <div class="info-item"><span class="info-label">결석차감</span><span class="info-val" id="p-inf-deducted">-</span></div>
         <div class="info-item"><span class="info-label">잔여</span><span class="info-val" id="p-inf-remain">-</span></div>
       </div>
       <div class="card">
@@ -1688,6 +1699,7 @@ button.todo-check > span { border-color: #8A919D; }
       <div class="info-bar" id="s-sched-info" style="display:none">
         <div class="info-item"><span class="info-label">월 목표</span><span class="info-val" id="s-inf-target">-</span></div>
         <div class="info-item"><span class="info-label">완료</span><span class="info-val ok-val" id="s-inf-done">-</span></div>
+        <div class="info-item"><span class="info-label">결석차감</span><span class="info-val" id="s-inf-deducted">-</span></div>
         <div class="info-item"><span class="info-label">잔여</span><span class="info-val" id="s-inf-remain">-</span></div>
       </div>
       <div class="card">
@@ -3665,6 +3677,7 @@ async function loadStudent() {
     const remain = target - done - deducted;
     if($('inf-target')) $('inf-target').textContent = target ? target+'회' : '미설정';
     if($('inf-done')) $('inf-done').textContent = done+'회';
+    if($('inf-deducted')) { $('inf-deducted').textContent = deducted+'회'; $('inf-deducted').classList.toggle('ded-val', deducted > 0); }
     if($('inf-remain')) {
       $('inf-remain').textContent = target ? remain+'회' : '-';
       $('inf-remain').style.color = remain > 0 ? 'var(--danger)' : 'var(--ok)';
@@ -4055,7 +4068,7 @@ async function loadStudent() {
         const {targetCount:pTarget}=await loadMonthlyTarget(y,m,pStudentObj);
         if (req !== pCalReqId) { stopSpin(); return; }
         const pRemain=pTarget-(pDone+pDeducted);
-        if($('p-inf-target')) { $('p-inf-target').textContent=pTarget?pTarget+'회':'미설정'; $('p-inf-done').textContent=pDone+'회'; $('p-inf-remain').textContent=pTarget?(pRemain)+'회':'-'; $('p-inf-remain').style.color=pRemain>0?'var(--danger)':'var(--ok)'; }
+        if($('p-inf-target')) { $('p-inf-target').textContent=pTarget?pTarget+'회':'미설정'; $('p-inf-done').textContent=pDone+'회'; if($('p-inf-deducted')) { $('p-inf-deducted').textContent=pDeducted+'회'; $('p-inf-deducted').classList.toggle('ded-val', pDeducted > 0); } $('p-inf-remain').textContent=pTarget?(pRemain)+'회':'-'; $('p-inf-remain').style.color=pRemain>0?'var(--danger)':'var(--ok)'; }
       }catch(e){}
     } else if($('p-sched-info')) $('p-sched-info').style.display='none';
     applyPauseToInfo('p-inf', curStudent, y, m);
@@ -4103,7 +4116,7 @@ async function loadStudent() {
         const {targetCount:sTarget}=await loadMonthlyTarget(y,m,sStudentObj);
         if (req !== sCalReqId) { stopSpin(); return; }
         const sRemain=sTarget-(sDone+sDeducted);
-        if($('s-inf-target')){ $('s-inf-target').textContent=sTarget?sTarget+'회':'미설정'; $('s-inf-done').textContent=sDone+'회'; $('s-inf-remain').textContent=sTarget?sRemain+'회':'-'; $('s-inf-remain').style.color=sRemain>0?'var(--danger)':'var(--ok)'; }
+        if($('s-inf-target')){ $('s-inf-target').textContent=sTarget?sTarget+'회':'미설정'; $('s-inf-done').textContent=sDone+'회'; if($('s-inf-deducted')) { $('s-inf-deducted').textContent=sDeducted+'회'; $('s-inf-deducted').classList.toggle('ded-val', sDeducted > 0); } $('s-inf-remain').textContent=sTarget?sRemain+'회':'-'; $('s-inf-remain').style.color=sRemain>0?'var(--danger)':'var(--ok)'; }
       }catch(e){}
     } else if($('s-sched-info')) $('s-sched-info').style.display='none';
     applyPauseToInfo('s-inf', curStudent, y, m);
@@ -4641,7 +4654,7 @@ async function loadStudent() {
     if (req !== pvCalReqId) { stopSpin(); return; }
     const pvRemain=pvTarget-(pvDone+pvDeducted);
     if($('pv-sched-info')) $('pv-sched-info').style.display='flex';
-    if($('pv-inf-target')){ $('pv-inf-target').textContent=pvTarget?pvTarget+'회':'미설정'; $('pv-inf-done').textContent=pvDone+'회'; $('pv-inf-remain').textContent=pvTarget?pvRemain+'회':'-'; $('pv-inf-remain').style.color=pvRemain>0?'var(--danger)':'var(--ok)'; }
+    if($('pv-inf-target')){ $('pv-inf-target').textContent=pvTarget?pvTarget+'회':'미설정'; $('pv-inf-done').textContent=pvDone+'회'; if($('pv-inf-deducted')) { $('pv-inf-deducted').textContent=pvDeducted+'회'; $('pv-inf-deducted').classList.toggle('ded-val', pvDeducted > 0); } $('pv-inf-remain').textContent=pvTarget?pvRemain+'회':'-'; $('pv-inf-remain').style.color=pvRemain>0?'var(--danger)':'var(--ok)'; }
     applyPauseToInfo('pv-inf', studentById(sid), y, m);
     stopSpin();
   }
@@ -5857,11 +5870,12 @@ function refreshHomeLocal(who) {
   if ($('home-hwbar-' + who)) $('home-hwbar-' + who).innerHTML = hwProgress(who);
 }
 
-function progressBar(label, done, total, unit, empty) {
+function progressBar(label, done, total, unit, empty, note) {
   const pct = total ? Math.min(100, Math.round(done / total * 100)) : 0;
   return `<div class="meter">
     <div class="meter-head"><span>${label}</span><strong>${total ? `${done} / ${total}${unit}` : empty}</strong></div>
     <div class="meter-track" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+    ${note ? `<div class="meter-note">${note}</div>` : ''}
   </div>`;
 }
 function hwProgress(who) {
@@ -5951,9 +5965,13 @@ async function renderUserHome(who) {
       const evts = {};
       await loadEvts(st.id, y, m, evts);
       const done = _sumDone(evts);
+      const deducted = _sumDeducted(evts);
+      const counted = done + deducted;
       const fullData = await _fetchStudentDoc(st.id);
       const { targetCount } = await loadMonthlyTarget(y, m, { id: st.id, monthlyTarget: fullData.monthlyTarget || 0 });
-      attend = progressBar('출석', done, targetCount, '회', `${done}회`);
+      const emptyTxt = `${counted}회${deducted > 0 ? ` (결석 ${deducted}회)` : ''}`;
+      const note = deducted > 0 ? `출석 ${done}회 + 결석차감 ${deducted}회` : '';
+      attend = progressBar('출석', counted, targetCount, '회', emptyTxt, note);
     } else attend = progressBar('출석', 0, 0, '', '스케줄 확정 전');
   } catch(e) { attend = progressBar('출석', 0, 0, '', '불러오지 못함'); }
   if (stale()) return;
