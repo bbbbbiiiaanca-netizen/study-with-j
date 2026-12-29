@@ -815,6 +815,101 @@ button.todo-check > span { border-color: #8A919D; }
 .acct-card .btn-row .btn-add, .acct-card .btn-row .btn-ghost { flex: 1; }
 .acct-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--tint); color: var(--text-2); font-size: 13px; line-height: 1.5; }
 .teacher-locked { margin: 8px 0 0; color: var(--text-3); font-size: 13px; }
+
+/* ===== 스케줄 캘린더 리디자인 (화이트 · 컴팩트) ===== */
+.cal-wrap { transition: opacity .15s ease; }
+.cal-wrap.is-loading { opacity: .45; }
+.cal-head { margin-bottom: 14px; }
+.cal-head-title { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.cal-nav { width: 38px; height: 38px; border: 0; border-radius: 999px; background: var(--soft); color: var(--text-2); transition: background .15s, color .15s; }
+.cal-nav:hover { background: var(--line); color: var(--text); }
+.cal-nav .ic { width: 18px; height: 18px; }
+.cal-header-row { gap: 4px; }
+.cal-dh { padding: 2px 0 6px; color: var(--text-3); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.cal-dh.sun { color: #C2675F; }
+.cal-dh.sat { color: #5B77A6; }
+.cal-body { gap: 4px; }
+.cal-day { gap: 2px; min-height: 56px; padding: 5px 1px; border: 0; border-radius: 10px; background: #F7F8FA; transition: background .12s ease, box-shadow .12s ease; }
+.cal-day:not(.cal-empty):hover { background: #EEF1F5; }
+.cal-day.cal-empty { background: transparent; }
+.cal-dn { min-width: 20px; height: 20px; font-size: 12.5px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.sun-col .cal-dn, .cal-day.is-holiday .cal-dn { color: #C2675F; }
+.sat-col .cal-dn { color: #5B77A6; }
+.cal-day.today-cell .cal-dn { background: var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(26, 64, 128, .28); }
+.holiday-lbl { max-width: 100%; overflow: hidden; color: #C2675F; font-size: 8.5px; font-weight: 600; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.cal-lbl { display: inline-flex; align-items: center; justify-content: center; gap: 2px; max-width: calc(100% - 2px); padding: 1px 4px; border-radius: 6px; background: var(--tint); color: var(--accent); font-size: 9px; font-weight: 700; line-height: 13px; letter-spacing: -.02em; text-align: center; white-space: nowrap; }
+.cal-lbl.cal-lbl-tight { padding: 1px 3px; font-size: 8px; letter-spacing: -.03em; }
+.cal-lbl.cal-lbl-wide { flex-direction: column; gap: 0; padding: 1px 4px; font-size: 8.5px; line-height: 1.1; white-space: normal; }
+.cal-lbl .ic { width: 9px; height: 9px; fill: currentColor; }
+.cal-time { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 2px; color: var(--text-3); font-size: 9px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.cal-day.regular, .cal-day.scheduled-manual { background: #F2F6FC; }
+.regular .cal-lbl, .scheduled-manual .cal-lbl { background: #DFE9F8; color: var(--accent); }
+.cal-day.attended { background: #ECF7F1; }
+.attended .cal-lbl { background: #D4EEDF; color: var(--ok); }
+.cal-day.absent { background: #FDF1F0; }
+.absent .cal-lbl { background: #FADCDA; color: var(--danger); }
+.cal-day.makeup { background: #FFF8E8; }
+.cal-day.party { background: #FFF4DD; }
+.makeup .cal-lbl, .party .cal-lbl { background: #FFE5B5; color: var(--warn); }
+.cal-day.excused { border: 0; background: #F7F8FA; box-shadow: inset 0 0 0 1px #D5DAE3; }
+.excused .cal-lbl { background: #E9ECF1; color: var(--text-2); }
+.cal-day.closed { background: #F1F2F5; }
+.closed .cal-lbl { background: #E2E5EA; color: var(--text-2); }
+.cal-day.paused { border: 0; background: repeating-linear-gradient(135deg, #FBFCFD 0 4px, #ECF0F4 4px 8px); box-shadow: inset 0 0 0 1px #DCE1E8; }
+.paused .cal-lbl { background: #fff; color: var(--text-2); box-shadow: inset 0 0 0 1px #D5DAE3; }
+.cal-day.selected-cell { box-shadow: 0 0 0 2px var(--accent); }
+.legend { gap: 8px 14px; margin-top: 14px; color: var(--text-3); font-size: 11.5px; font-weight: 600; }
+.legend-item { gap: 5px; }
+.legend-dot { width: 8px; height: 8px; flex: 0 0 8px; border: 0; border-radius: 999px; background: #C3C8D2; }
+.lg-plan { background: var(--accent); }
+.lg-att { background: var(--ok); }
+.lg-abs { background: var(--danger); }
+.lg-exc { background: #9CA3AF; }
+.lg-mk { background: #D99A1E; }
+.lg-party { background: #A9700A; }
+.lg-off { background: #AEB4C0; }
+.lg-pause { border: 0; background: repeating-linear-gradient(135deg, #AEB4C0 0 2px, #fff 2px 4px); }
+.info-bar { gap: 0; margin-bottom: 14px; padding: 12px 4px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); }
+.info-item { padding: 0 14px; border: 0; border-radius: 0; background: transparent; }
+.info-item + .info-item { border-left: 1px solid var(--line); }
+.info-label { margin-bottom: 2px; color: var(--text-3); font-size: 11.5px; font-weight: 600; letter-spacing: -.01em; }
+.info-val { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.publish-box { gap: 8px; margin-bottom: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: #FAFBFC; }
+.publish-box .btn-add { flex: 1 1 120px; min-height: 38px; padding: 0 10px; border-radius: 10px; font-size: 12.5px; gap: 4px; }
+.publish-box .btn-add .ic { width: 16px; height: 16px; }
+.publish-status { flex: 1 1 100%; font-size: 12px; font-weight: 600; line-height: 1.45; }
+.target-row { gap: 6px; }
+.target-row label { font-size: 12.5px; }
+.target-input { width: 62px; min-height: 38px; padding: 0 6px; border-radius: 10px; font-size: 15px; text-align: center; }
+.target-row .btn-add { padding: 0 12px; }
+.pause-note { align-items: center; margin-bottom: 10px; padding: 8px 10px; border-radius: 10px; background: #FFF7E6; color: var(--warn); font-size: 12px; font-weight: 600; }
+.pause-note .ic { margin-top: 0; }
+.day-action { gap: 6px; }
+.day-btn { gap: 6px; min-height: 42px; padding: 0 10px; border-color: var(--line); border-radius: 10px; font-size: 12.5px; }
+.sched-slot { padding: 8px 2px; font-size: 13.5px; }
+.sched-slot .btn-del { min-height: 36px; padding: 0 10px; border-radius: 10px; font-size: 12px; }
+/* 하루 여러 회(2·3회) 차감·완료 선택 */
+.day-count-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.day-count-title { color: var(--text-2); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.day-count-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--soft); }
+.day-count-btn { min-height: 34px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; transition: background .12s, color .12s, box-shadow .12s; }
+.day-count-btn.on { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(16, 24, 40, .16); }
+.day-count-btn:disabled { opacity: .4; }
+.day-preset-btn { margin-left: auto; min-height: 34px; padding: 0 12px; border: 1px solid #E9D6AB; border-radius: 999px; background: #FFF8E8; color: var(--warn); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.day-preset-btn.on { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.day-preset-btn:disabled { opacity: .4; }
+@media (min-width: 640px) {
+  .cal-header-row, .cal-body { gap: 6px; }
+  .cal-day { min-height: 60px; padding: 6px 2px; gap: 2px; }
+  .cal-dn { font-size: 13px; }
+  .cal-lbl { font-size: 10.5px; padding: 1px 6px; line-height: 15px; }
+  .cal-lbl.cal-lbl-tight { padding: 1px 5px; font-size: 10px; }
+  .cal-lbl.cal-lbl-wide { flex-direction: row; gap: 1px; padding: 1px 6px; font-size: 10px; line-height: 15px; }
+  .cal-time { font-size: 10px; }
+  .pause-note { font-size: 12.5px; }
+  .publish-box .btn-add { min-height: 40px; font-size: 13px; }
+  .day-btn { min-height: 44px; font-size: 13px; }
+}
 </style>
 </head>
 <body>
@@ -1332,6 +1427,15 @@ button.todo-check > span { border-color: #8A919D; }
             <button class="day-btn" onclick="markDay('party')"><span class="legend-dot lg-party"></span>보강+PARTY</button>
             <button class="day-btn" onclick="markDay('closed')"><span class="legend-dot lg-off"></span>휴무</button>
             <button class="day-btn" onclick="markDay('clear')"><span class="legend-dot"></span>초기화</button>
+          </div>
+          <div class="day-count-row" id="day-count-row">
+            <span class="day-count-title">하루 횟수</span>
+            <div class="day-count-seg" id="day-count-seg" role="group" aria-label="하루 차감·완료 횟수">
+              <button type="button" class="day-count-btn on" data-count="1" aria-pressed="true" onclick="setDayCount(1)">1회</button>
+              <button type="button" class="day-count-btn" data-count="2" aria-pressed="false" onclick="setDayCount(2)">2회</button>
+              <button type="button" class="day-count-btn" data-count="3" aria-pressed="false" onclick="setDayCount(3)">3회</button>
+            </div>
+            <button type="button" class="day-preset-btn" id="day-preset-btn" title="같은 날 기존 수업 1회 + 보강 1회를 함께 진행한 날(2회 완료)" onclick="markPreset('attended+makeup')">출석+보강 (2회)</button>
           </div>
         </div>
 
@@ -2357,6 +2461,7 @@ window.restoreFullBackup = async () => {
       });
     }
     box.textContent = `복원 완료. ${done}개 문서 복원됨. 새로고침하면 반영돼.`;
+    _schedClearAll();
     await loadStudents();
     buildChips(); buildSchedChips(); buildStSchedChips(); buildPvChips(); buildSgChips();
   } catch(e) {
@@ -2418,6 +2523,7 @@ window.deleteDirtyAttendance = async () => {
       }
     }
     box.innerHTML = `삭제 완료: ${done}건 삭제, 실패: ${failed}건`;
+    _schedEvInvalidate();
     if (delBtn) { delBtn.style.display = 'none'; delBtn.disabled = false; }
   } catch(e) {
     console.error(e);
@@ -2456,6 +2562,7 @@ async function autoMarkAttendance() {
     const stSnap = await getDocs(collection(db, 'students'));
     const byId = {};
     stSnap.forEach(d => { byId[d.id] = d.data(); });
+    let changed = 0;
     for (const evDoc of evSnap.docs) {
       const ev = evDoc.data();
       if (ev.type !== 'scheduled') continue;
@@ -2464,7 +2571,9 @@ async function autoMarkAttendance() {
       await setDoc(doc(db, 'schedule_events', evDoc.id), {
         ...ev, type: 'attended', autoAttend: true, updatedAt: Timestamp.now()
       }, { merge: false });
+      changed++;
     }
+    if (changed) _schedEvInvalidate(); // 자동 출석 반영된 학생의 캐시는 다음에 다시 받는다
     console.log('자동 출석 처리 완료');
   } catch(e) { console.warn('autoMarkAttendance error', e); }
 }
@@ -2514,6 +2623,7 @@ window.doLogout = () => {
   role = null; adminSession = null; teacherViewAll = false; curTeacher = 'all';
   curStudent = null; sel = {};
   Object.keys(_cache).forEach(k => delete _cache[k]);
+  _schedClearAll();
   try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   localStorage.removeItem('hj_autologin');
   localStorage.removeItem('hj_teacher');
@@ -2709,6 +2819,7 @@ window._delSt = async (id, name) => {
   }
   if (!confirm(isTeacherMode() ? `${name} 학생을 삭제할까요?\n되돌릴 수 없어요.` : `${name} 학생을 삭제할까요?`)) return;
   await deleteDoc(doc(db, 'students', id));
+  _schedCache.stu.delete(id); _schedCache.slots.delete(id);
   await loadStudents(); renderStudentsList(); buildChips(); buildSchedChips(); buildStSchedChips(); buildPvChips(); buildSgChips();
 };
 
@@ -2731,6 +2842,7 @@ window._saveSt = async (id) => {
     const snap = await getDoc(ref);
     if (snap.exists()) {
       await setDoc(ref, {...snap.data(), name, birthdate:birth, monthlyTarget:target});
+      _schedCache.stu.delete(id);
       await loadStudents(); renderStudentsList(); buildChips(); buildSchedChips(); buildStSchedChips(); buildPvChips(); buildSgChips();
     }
   } catch(e) { alert('저장 실패'); }
@@ -3054,6 +3166,7 @@ async function loadStudent() {
   let calYear = _calInitNow.getFullYear(), calMonth = _calInitNow.getMonth(); // 앱 진입 시 현재 월 (2026년 5월 이전 이동 불가)
   let currentSlots = [], calEvts = {}, selectedDay = null;
   let currentScheduleLocked = false;
+  let dayCountSel = 1; // 날짜 패널에서 고른 '하루 차감·완료 횟수'(1~5, 기본 1회)
   let calMonthlyTarget = 0;
   let calMonthlyTargetLocked = false;
   let calMonthlyTargetSaved = false;
@@ -3076,19 +3189,58 @@ async function loadStudent() {
     });
   }
 
+  let tCalReqId = 0, pCalReqId = 0, sCalReqId = 0, pvCalReqId = 0;
+
+  // 네트워크 응답이 120ms 넘게 걸릴 때만 아주 옅은 로딩 표시를 켠다(캐시로 즉시 그려질 땐 깜빡임 없음).
+  function calSpinStart(gridId) {
+    const el = $(gridId);
+    if (!el) return () => {};
+    let done = false;
+    const timer = setTimeout(() => { if (!done) el.classList.add('is-loading'); }, 120);
+    return () => { done = true; clearTimeout(timer); el.classList.remove('is-loading'); };
+  }
+
   async function selectSchedStudent(student) {
     schedSel = student;
     $('sched-student-info').style.display = 'block';
     $('day-panel').style.display = 'none'; selectedDay = null;
-    await loadSlots(student.id);
+    const req = ++tCalReqId;
+    const sid = student.id, y = calYear, m = calMonth;
+    if ($('cal-title')) $('cal-title').textContent = y + '년 ' + (m+1) + '월';
+    const stopSpin = calSpinStart('cal-grid');
+    const evts = {};
+    let slotRes = null;
+    try {
+      [slotRes] = await Promise.all([
+        _fetchSlots(sid),
+        loadEvts(sid, y, m, evts),
+        isSchedulePublished(y, m, sid),
+        isScheduleLocked(y, m, sid),
+        loadMonthlyTarget(y, m, student)
+      ]);
+    } catch(e) {}
+    if (req !== tCalReqId || !schedSel || schedSel.id !== sid) { stopSpin(); return; }
+    if (slotRes) {
+      currentAllSlots = slotRes.map(sl => ({ ...sl }));
+      currentSlots = onlyMySlots(currentAllSlots);
+      currentSlotsLoaded = true;
+      try { localStorage.setItem('schedule_backup_'+sid, JSON.stringify(currentAllSlots)); } catch(e) {}
+    } else {
+      // 불러오기 실패 시: 저장을 막고 마지막 백업으로만 보여준다(예전 loadSlots 와 동일)
+      try { currentAllSlots = JSON.parse(localStorage.getItem('schedule_backup_'+sid) || '[]'); } catch(err) { currentAllSlots = []; }
+      currentSlots = onlyMySlots(currentAllSlots);
+      currentSlotsLoaded = false;
+      alert('스케줄을 불러오지 못했습니다. 저장은 막아둘게요. 새로고침 후 다시 시도하세요.');
+    }
     fillTeacherSelect();
     renderSlotList(); updateInfoBar();
-    await loadEvts(student.id, calYear, calMonth, calEvts);
-    await autoMarkHolidays(student.id, currentSlots, calYear, calMonth, calEvts);
-    renderCal('cal-grid','cal-title', calYear, calMonth, currentSlots, calEvts, true);
-    await updateSchedulePublishStatus();
-    await updateScheduleLockStatus();
-    await updateMonthlyTargetUI();
+    Object.keys(calEvts).forEach(k => delete calEvts[k]);
+    Object.assign(calEvts, evts);
+    await autoMarkHolidays(sid, currentSlots, y, m, calEvts);
+    if (req !== tCalReqId || !schedSel || schedSel.id !== sid) { stopSpin(); return; }
+    renderCal('cal-grid','cal-title', y, m, currentSlots, calEvts, true);
+    stopSpin();
+    await Promise.all([updateSchedulePublishStatus(), updateScheduleLockStatus(), updateMonthlyTargetUI()]);
     updateProgress();
   }
 
@@ -3097,8 +3249,8 @@ async function loadStudent() {
   async function loadSlots(sid) {
     currentSlotsLoaded = false;
     try {
-      const snap = await getDoc(doc(db, 'student_schedules', sid));
-      currentAllSlots = snap.exists() ? (snap.data().weeklySlots || []) : [];
+      const slots = await _fetchSlots(sid);
+      currentAllSlots = slots.map(sl => ({ ...sl }));
       currentSlots = onlyMySlots(currentAllSlots);
       currentSlotsLoaded = true;
       try { localStorage.setItem('schedule_backup_'+sid, JSON.stringify(currentAllSlots)); } catch(e) {}
@@ -3172,7 +3324,8 @@ async function loadStudent() {
         ? [...currentAllSlots.filter(sl => teacherOf(sl).id !== adminSession.tid), ...currentSlots].sort((a,b) => a.day-b.day || a.startTime.localeCompare(b.startTime))
         : currentSlots;
       await setDoc(doc(db,'student_schedules',schedSel.id), {weeklySlots: next, updatedAt: Timestamp.now()}, {merge:true});
-      currentAllSlots = next;
+      currentAllSlots = next.map(sl => ({ ...sl }));
+      _schedCache.slots.set(schedSel.id, { ts: Date.now(), slots: next.map(sl => ({ ...sl })) });
       try { localStorage.setItem('schedule_backup_'+schedSel.id, JSON.stringify(next)); } catch(e) {}
     } catch(e){ alert('스케줄 저장 실패'); }
   }
@@ -3205,26 +3358,142 @@ async function loadStudent() {
     return isTeacherMode() ? `${base}__t_${adminSession.tid}` : base;
   }
 
+  // ===== 스케줄 데이터 캐시 =====
+  // 월을 넘길 때마다 schedule_events 전체 컬렉션을 다시 받던 것을, 학생 1명 쿼리 1회로 줄이고
+  // 이후 모든 달 이동은 메모리 필터(0네트워크)로 그린다. 공개/잠금/월목표/주간스케줄/학생문서도 캐시한다.
+  const _schedCache = {
+    ev: new Map(), evP: new Map(),        // sid -> { ts, docs:[{id,...data}] }
+    pub: new Map(), pubP: new Map(),      // 'YYYY-MM_sid' -> { ts, val }
+    lock: new Map(), lockP: new Map(),    // 'YYYY-MM_sid' -> { ts, val }
+    tgt: new Map(), tgtP: new Map(),      // 'YYYY-MM_sid' -> { ts, raw:{exists,data} }
+    slots: new Map(), slotsP: new Map(),  // sid -> { ts, slots }
+    stu: new Map(), stuP: new Map()       // sid -> { ts, data }
+  };
+  const _SCHED_TTL_EV = 5 * 60 * 1000;   // 행사 목록(학생 단위) 캐시 유효시간
+  const _SCHED_TTL_FLAG = 2 * 60 * 1000; // 공개·잠금·월목표·주간스케줄 캐시 유효시간
+  const _schedFresh = (entry, ttl) => !!entry && (Date.now() - entry.ts) < ttl;
+
+  function _schedClearAll() {
+    ['ev','evP','pub','pubP','lock','lockP','tgt','tgtP','slots','slotsP','stu','stuP'].forEach(k => _schedCache[k].clear());
+  }
+  function _schedEvInvalidate(sid) {
+    if (sid) { _schedCache.ev.delete(sid); _schedCache.evP.delete(sid); }
+    else { _schedCache.ev.clear(); _schedCache.evP.clear(); }
+  }
+  function _schedEvPatchRemove(sid, ids) {
+    if (!sid || !ids || !ids.length) return;
+    const cur = _schedCache.ev.get(sid);
+    if (!cur) return;
+    const dead = new Set(ids);
+    cur.docs = cur.docs.filter(d => !dead.has(d.id));
+    cur.ts = Date.now();
+  }
+  function _schedEvPatchPut(sid, docId, data) {
+    const cur = _schedCache.ev.get(sid);
+    if (!cur) return;
+    const rec = { id: docId, ...data };
+    const at = cur.docs.findIndex(d => d.id === docId);
+    if (at >= 0) cur.docs[at] = rec; else cur.docs.push(rec);
+    cur.ts = Date.now();
+  }
+
+  // 학생 1명의 schedule_events 전체: 단일 필드(studentId) 동등 쿼리 1회 → 자동 인덱스만 필요
+  async function _fetchStudentEvents(sid) {
+    if (!sid) return [];
+    const cur = _schedCache.ev.get(sid);
+    if (_schedFresh(cur, _SCHED_TTL_EV)) return cur.docs;
+    if (_schedCache.evP.has(sid)) return _schedCache.evP.get(sid);
+    const p = (async () => {
+      try {
+        const snap = await getDocs(query(collection(db, 'schedule_events'), where('studentId', '==', sid)));
+        const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        _schedCache.ev.set(sid, { ts: Date.now(), docs });
+        return docs;
+      } finally { _schedCache.evP.delete(sid); }
+    })();
+    _schedCache.evP.set(sid, p);
+    return p;
+  }
+
+  async function _fetchSlots(sid) {
+    if (!sid) return [];
+    const cur = _schedCache.slots.get(sid);
+    if (_schedFresh(cur, _SCHED_TTL_FLAG)) return cur.slots;
+    if (_schedCache.slotsP.has(sid)) return _schedCache.slotsP.get(sid);
+    const p = (async () => {
+      try {
+        const snap = await getDoc(doc(db, 'student_schedules', sid));
+        const slots = snap.exists() ? (snap.data().weeklySlots || []) : [];
+        _schedCache.slots.set(sid, { ts: Date.now(), slots });
+        return slots;
+      } finally { _schedCache.slotsP.delete(sid); }
+    })();
+    _schedCache.slotsP.set(sid, p);
+    return p;
+  }
+
+  async function _fetchStudentDoc(sid) {
+    if (!sid) return {};
+    const cur = _schedCache.stu.get(sid);
+    if (_schedFresh(cur, _SCHED_TTL_FLAG)) return cur.data;
+    if (_schedCache.stuP.has(sid)) return _schedCache.stuP.get(sid);
+    const p = (async () => {
+      try {
+        const snap = await getDoc(doc(db, 'students', sid));
+        const data = snap.exists() ? snap.data() : {};
+        _schedCache.stu.set(sid, { ts: Date.now(), data });
+        return data;
+      } finally { _schedCache.stuP.delete(sid); }
+    })();
+    _schedCache.stuP.set(sid, p);
+    return p;
+  }
+
+  // 하루 여러 회(같은 날 기존 수업+보강 등) 차감·완료 횟수: count 미기록 문서는 1회로 본다(기존 데이터 호환)
+  function _evCountOf(e) {
+    const n = parseInt(e && e.count, 10);
+    return Number.isFinite(n) && n >= 1 ? Math.min(n, 5) : 1;
+  }
+  const _sumDone = evts => Object.values(evts).reduce((s, e) => s + ((e.type === 'attended' || e.type === 'makeup' || e.type === 'party') ? _evCountOf(e) : 0), 0);
+  const _sumDeducted = evts => Object.values(evts).reduce((s, e) => s + (e.type === 'absent' ? _evCountOf(e) : 0), 0);
+  function _calLblHtml(ev) {
+    const cnt = _evCountOf(ev);
+    const custom = String((ev && ev.label) || '').trim();
+    let text = custom;
+    if (!text) {
+      const base = { attended:'출석', absent:'결석', excused:'공결', makeup:'보강', party:'PARTY', scheduled:'예정', closed:'휴무' }[ev.type] || '';
+      if (!base) return '';
+      text = base + (cnt > 1 ? ' ×' + cnt : '');
+    }
+    if (text.includes('+')) {
+      const i = text.indexOf('+');
+      return `<span class="cal-lbl cal-lbl-wide"><span>${esc(text.slice(0, i))}</span><span>${esc(text.slice(i))}</span></span>`;
+    }
+    const star = (ev.type === 'party' && !custom) ? ic('star') : '';
+    const tight = (text.includes('×') || (text.length >= 5 && ev.type !== 'party')) ? ' cal-lbl-tight' : '';
+    return `<span class="cal-lbl${tight}">${star}${esc(text)}</span>`;
+  }
+
   async function loadEvts(sid, year, month, target) {
     Object.keys(target).forEach(k => delete target[k]);
     try {
-      const snap = await getDocs(collection(db,'schedule_events'));
+      const docs = await _fetchStudentEvents(sid);
       const grouped = {};
-      snap.forEach(d => {
-        const ev = d.data();
+      docs.forEach(ev => {
         if (ev.studentId !== sid || !ev.date) return;
         if (!docVisibleToMe(ev)) return; // 선생님 모드: 내가 남긴 기록 + 선생님 구분 없는 옛 기록만
         const [y,m] = ev.date.split('-').map(Number);
         if (y===year && (m-1)===month) {
           if(!grouped[ev.date]) grouped[ev.date] = [];
-          grouped[ev.date].push({ id:d.id, ...ev });
+          grouped[ev.date].push(ev);
         }
       });
       Object.keys(grouped).forEach(date => {
         const arr = grouped[date];
         arr.sort((a,b) => (_eventPriority(b)-_eventPriority(a)) || (_eventTime(b)-_eventTime(a)));
         const chosen = arr[0];
-        target[date] = { type: chosen.type, id: chosen.id, ids: arr.map(x=>x.id), autoHoliday: !!chosen.autoHoliday };
+        target[date] = { type: chosen.type, id: chosen.id, ids: arr.map(x=>x.id), autoHoliday: !!chosen.autoHoliday,
+          count: _evCountOf(chosen), label: chosen.label || '', subType: chosen.subType || '' };
       });
     } catch(e) {}
   }
@@ -3254,13 +3523,14 @@ async function loadStudent() {
       const resting = !!pauseOn(pauseSt, ds);
       if (resting && (ev ? ev.type==='scheduled' : isReg)) { cls+=' paused'; lbl='<span class="cal-lbl">휴강</span>'; }
       else if (ev && ev.type !== 'none') {
-        if (ev.type==='attended'){cls+=' attended';lbl='<span class="cal-lbl">출석</span>';}
-        else if(ev.type==='absent'){cls+=' absent';lbl='<span class="cal-lbl">결석</span>';}
-        else if(ev.type==='excused'){cls+=' excused';lbl='<span class="cal-lbl">공결</span>';}
-        else if(ev.type==='makeup'){cls+=' makeup';lbl='<span class="cal-lbl">보강</span>';}
-        else if(ev.type==='party'){cls+=' party';lbl='<span class="cal-lbl">'+ic('star')+'PARTY</span>';}
-        else if(ev.type==='scheduled'){cls+=' scheduled-manual';lbl='<span class="cal-lbl">예정</span>';}
-        else if(ev.type==='closed'){cls+=' closed';lbl='<span class="cal-lbl">휴무</span>';}
+        if (ev.type==='attended'){cls+=' attended';}
+        else if(ev.type==='absent'){cls+=' absent';}
+        else if(ev.type==='excused'){cls+=' excused';}
+        else if(ev.type==='makeup'){cls+=' makeup';}
+        else if(ev.type==='party'){cls+=' party';}
+        else if(ev.type==='scheduled'){cls+=' scheduled-manual';}
+        else if(ev.type==='closed'){cls+=' closed';}
+        lbl = _calLblHtml(ev);
       } else if(isReg && !(ev && ev.type === 'none')){
         cls+=' regular';
         const daySlots = slots.filter(s=>s.day===dow).sort((a,b)=>a.startTime.localeCompare(b.startTime));
@@ -3283,17 +3553,43 @@ async function loadStudent() {
     gEl.innerHTML = pauseNote(pauseSt, year, month) + hdr + body;
   }
 
+  function syncDayCountUI() {
+    document.querySelectorAll('#day-count-seg .day-count-btn').forEach(b => {
+      const n = parseInt(b.dataset.count, 10) || 1;
+      const on = n === dayCountSel;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const ev = selectedDay ? calEvts[selectedDay] : null;
+    const presetBtn = $('day-preset-btn');
+    if (presetBtn) presetBtn.classList.toggle('on', !!(ev && ev.type === 'attended' && ev.subType === 'makeup'));
+  }
+  window.setDayCount = (n) => {
+    dayCountSel = Math.max(1, Math.min(5, parseInt(n, 10) || 1));
+    syncDayCountUI();
+  };
+  window.markPreset = async (preset) => {
+    if (preset !== 'attended+makeup') return;
+    dayCountSel = 2; syncDayCountUI();
+    await window.markDay('attended', { count: 2, subType: 'makeup', label: '출석+보강' });
+    syncDayCountUI();
+  };
+
   window.clickDay = (ds, isReg) => {
     selectedDay = ds;
     const d = new Date(ds);
     $('day-panel-title').textContent = d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+DAYS_KR[d.getDay()]+'요일)';
     $('day-panel').style.display = 'block';
+    const ev = calEvts[ds];
+    dayCountSel = (ev && ev.type !== 'none') ? _evCountOf(ev) : 1;
+    syncDayCountUI();
     applyScheduleLockToPanel();
     renderCal('cal-grid','cal-title', calYear, calMonth, currentSlots, calEvts, true);
     updateProgress();
   };
 
-  window.markDay = async (type) => {
+  window.markDay = async (type, opts) => {
+    opts = opts || {};
     if (!selectedDay || !schedSel) return;
     if (currentScheduleLocked) {
       alert('이 달 스케줄은 잠금 상태라 수정할 수 없습니다. 잠금 해제 후 수정하세요.');
@@ -3311,22 +3607,32 @@ async function loadStudent() {
       }
     }
 
+    // 하루 여러 회 차감·완료: 출석/결석/보강/파티/공결에만 1~5회 적용(그 외 타입은 1회)
+    const COUNTABLE = ['attended','absent','makeup','party','excused'];
+    const count = COUNTABLE.includes(type) ? Math.max(1, Math.min(5, parseInt(opts.count !== undefined ? opts.count : dayCountSel, 10) || 1)) : 1;
+    const subType = opts.subType || '';
+    const label = opts.label || '';
+
     // 같은 학생/같은 날짜에 예전 자동 공결과 수동 수정값이 여러 개 쌓이면
     // 화면을 다시 열 때 값이 뒤집힙니다. 그래서 해당 날짜 기록은 모두 지우고 하나만 다시 저장합니다.
     for (const id of ids) {
       try { await deleteDoc(doc(db,'schedule_events',id)); } catch(e){}
     }
+    _schedEvPatchRemove(schedSel.id, ids);
 
     delete calEvts[selectedDay];
 
     if (type === 'clear') {
       // 주간 스케줄을 덮어씌우기 위해 'none' 타입으로 저장 → 완전히 빈 날짜로
       const safeId = evDocId(schedSel.id, selectedDay);
-      await setDoc(doc(db,'schedule_events',safeId), {
+      const clearData = {
         studentId: schedSel.id, studentName: schedSel.name,
         date: selectedDay, type: 'none', manualClear: true, ...(isTeacherMode() ? { teacher: adminSession.tid } : {}), updatedAt: Timestamp.now()
-      }, {merge:false});
-      calEvts[selectedDay] = { type:'none', id:safeId, ids:[safeId] };
+      };
+      await setDoc(doc(db,'schedule_events',safeId), clearData, {merge:false});
+      _schedEvPatchPut(schedSel.id, safeId, clearData);
+      calEvts[selectedDay] = { type:'none', id:safeId, ids:[safeId], count: 1, label: '', subType: '' };
+      dayCountSel = 1;
       $('day-panel').style.display = 'none';
       selectedDay = null;
       renderCal('cal-grid','cal-title', calYear, calMonth, currentSlots, calEvts, true);
@@ -3335,21 +3641,27 @@ async function loadStudent() {
     }
 
     const safeId = evDocId(schedSel.id, selectedDay);
-    await setDoc(doc(db,'schedule_events',safeId), {
+    const evData = {
       studentId: schedSel.id, studentName: schedSel.name,
-      date: selectedDay, type, manual: true, ...(isTeacherMode() ? { teacher: adminSession.tid, teacherName: authorName() } : {}), updatedAt: Timestamp.now()
-    }, {merge:false});
-    calEvts[selectedDay] = {type, id: safeId, ids:[safeId]};
+      date: selectedDay, type, manual: true, ...(isTeacherMode() ? { teacher: adminSession.tid, teacherName: authorName() } : {}), updatedAt: Timestamp.now(),
+      ...(count > 1 ? { count } : {}),
+      ...(subType ? { subType } : {}),
+      ...(label ? { label } : {})
+    };
+    await setDoc(doc(db,'schedule_events',safeId), evData, {merge:false});
+    _schedEvPatchPut(schedSel.id, safeId, evData);
+    calEvts[selectedDay] = { type, id: safeId, ids:[safeId], count, label, subType };
 
     renderCal('cal-grid','cal-title', calYear, calMonth, currentSlots, calEvts, true);
+    syncDayCountUI();
     updateProgress();
   };
 
   function updateProgress() {
     if (!schedSel) return;
     const target = calMonthlyTarget;
-    const done = Object.values(calEvts).filter(e=>e.type==='attended'||e.type==='makeup'||e.type==='party').length;
-    const deducted = Object.values(calEvts).filter(e=>e.type==='absent').length;
+    const done = _sumDone(calEvts);
+    const deducted = _sumDeducted(calEvts);
     const remain = target - done - deducted;
     if($('inf-target')) $('inf-target').textContent = target ? target+'회' : '미설정';
     if($('inf-done')) $('inf-done').textContent = done+'회';
@@ -3366,16 +3678,44 @@ async function loadStudent() {
     }
   }
 
+  // 선생님 캘린더: 한 달치(행사·공개·잠금·월목표)를 병렬로 준비해 그린다.
+  // 캐시에 있으면 네트워크 없이 즉시 끝나고, 빠르게 연속 클릭하면 최신 요청만 그린다(reqId).
+  async function loadTeacherMonth() {
+    if (!schedSel) return;
+    const req = ++tCalReqId;
+    const sid = schedSel.id, y = calYear, m = calMonth;
+    if ($('cal-title')) $('cal-title').textContent = y + '년 ' + (m+1) + '월';
+    const stopSpin = calSpinStart('cal-grid');
+    const evts = {};
+    try {
+      await Promise.all([
+        loadEvts(sid, y, m, evts),
+        isSchedulePublished(y, m, sid),
+        isScheduleLocked(y, m, sid),
+        loadMonthlyTarget(y, m, schedSel)
+      ]);
+    } catch(e) {}
+    if (req !== tCalReqId || !schedSel || schedSel.id !== sid) { stopSpin(); return; }
+    Object.keys(calEvts).forEach(k => delete calEvts[k]);
+    Object.assign(calEvts, evts);
+    await autoMarkHolidays(sid, currentSlots, y, m, calEvts);
+    if (req !== tCalReqId || !schedSel || schedSel.id !== sid) { stopSpin(); return; }
+    renderCal('cal-grid','cal-title', y, m, currentSlots, calEvts, true);
+    stopSpin();
+    await Promise.all([updateSchedulePublishStatus(), updateScheduleLockStatus(), updateMonthlyTargetUI()]);
+    updateProgress();
+  }
+
   window.calPrev = async () => {
     if(calYear===2026 && calMonth===4) return; // 2026년 5월 이전 불가
     calMonth--; if(calMonth<0){calMonth=11;calYear--;}
     $('day-panel').style.display='none'; selectedDay=null;
-    if(schedSel){ await loadEvts(schedSel.id,calYear,calMonth,calEvts); await autoMarkHolidays(schedSel.id,currentSlots,calYear,calMonth,calEvts); renderCal('cal-grid','cal-title',calYear,calMonth,currentSlots,calEvts,true); await updateSchedulePublishStatus(); await updateScheduleLockStatus(); await updateMonthlyTargetUI(); updateProgress(); }
+    if(schedSel) await loadTeacherMonth();
   };
   window.calNext = async () => {
     calMonth++; if(calMonth>11){calMonth=0;calYear++;}
     $('day-panel').style.display='none'; selectedDay=null;
-    if(schedSel){ await loadEvts(schedSel.id,calYear,calMonth,calEvts); await autoMarkHolidays(schedSel.id,currentSlots,calYear,calMonth,calEvts); renderCal('cal-grid','cal-title',calYear,calMonth,currentSlots,calEvts,true); await updateSchedulePublishStatus(); await updateScheduleLockStatus(); await updateMonthlyTargetUI(); updateProgress(); }
+    if(schedSel) await loadTeacherMonth();
   };
 
 
@@ -3389,10 +3729,21 @@ async function loadStudent() {
 
   async function isSchedulePublished(year, month, sid) {
     if(!sid) return false;
-    try {
-      const snap = await getDoc(doc(db,'schedule_published',schedulePublishKey(year,month,sid)));
-      return snap.exists() && snap.data().published === true;
-    } catch(e) { return false; }
+    const key = schedulePublishKey(year, month, sid);
+    const cur = _schedCache.pub.get(key);
+    if (_schedFresh(cur, _SCHED_TTL_FLAG)) return cur.val;
+    if (_schedCache.pubP.has(key)) return _schedCache.pubP.get(key);
+    const p = (async () => {
+      try {
+        const snap = await getDoc(doc(db,'schedule_published',key));
+        const val = snap.exists() && snap.data().published === true;
+        _schedCache.pub.set(key, { ts: Date.now(), val });
+        return val;
+      } catch(e) { return false; } // 오류는 캐시하지 않는다
+      finally { _schedCache.pubP.delete(key); }
+    })();
+    _schedCache.pubP.set(key, p);
+    return p;
   }
 
   async function updateSchedulePublishStatus() {
@@ -3436,6 +3787,7 @@ async function loadStudent() {
         published:!published,
         updatedAt:Timestamp.now()
       });
+      _schedCache.pub.set(schedulePublishKey(calYear,calMonth,schedSel.id), { ts: Date.now(), val: !published });
       await updateSchedulePublishStatus();
     } catch(e) { alert('저장 실패'); }
   };
@@ -3446,10 +3798,21 @@ async function loadStudent() {
 
   async function isScheduleLocked(year, month, sid) {
     if(!sid) return false;
-    try {
-      const snap = await getDoc(doc(db,'schedule_locks',scheduleLockKey(year,month,sid)));
-      return snap.exists() && snap.data().locked === true;
-    } catch(e) { return null; }
+    const key = scheduleLockKey(year, month, sid);
+    const cur = _schedCache.lock.get(key);
+    if (_schedFresh(cur, _SCHED_TTL_FLAG)) return cur.val;
+    if (_schedCache.lockP.has(key)) return _schedCache.lockP.get(key);
+    const p = (async () => {
+      try {
+        const snap = await getDoc(doc(db,'schedule_locks',key));
+        const val = snap.exists() && snap.data().locked === true;
+        _schedCache.lock.set(key, { ts: Date.now(), val });
+        return val;
+      } catch(e) { return null; } // 오류(null)는 캐시하지 않는다
+      finally { _schedCache.lockP.delete(key); }
+    })();
+    _schedCache.lockP.set(key, p);
+    return p;
   }
 
   async function updateScheduleLockStatus() {
@@ -3510,6 +3873,7 @@ async function loadStudent() {
         locked: !locked,
         updatedAt: Timestamp.now()
       });
+      _schedCache.lock.set(scheduleLockKey(calYear,calMonth,schedSel.id), { ts: Date.now(), val: !locked });
       await updateScheduleLockStatus();
       if($('day-panel') && $('day-panel').style.display !== 'none') applyScheduleLockToPanel();
     } catch(e) { alert('저장 실패: ' + e.message); }
@@ -3517,7 +3881,7 @@ async function loadStudent() {
 
   // day-panel 열릴 때 잠금 상태 반영
   function applyScheduleLockToPanel() {
-    document.querySelectorAll('#day-panel .day-btn').forEach(b => {
+    document.querySelectorAll('#day-panel .day-btn, #day-panel .day-count-btn, #day-panel .day-preset-btn').forEach(b => {
       b.disabled = currentScheduleLocked;
       b.style.opacity = currentScheduleLocked ? '0.4' : '1';
     });
@@ -3534,10 +3898,26 @@ async function loadStudent() {
 
   async function loadMonthlyTarget(year, month, student) {
     if (!student) return { targetCount: 0, locked: false, saved: false, error: false };
+    const key = monthlyTargetKey(year, month, student.id);
     try {
-      const snap = await getDoc(doc(db, 'monthly_targets', monthlyTargetKey(year, month, student.id)));
-      if (snap.exists()) {
-        const d = snap.data();
+      const entry = _schedCache.tgt.get(key);
+      let raw;
+      if (_schedFresh(entry, _SCHED_TTL_FLAG)) {
+        raw = entry.raw;
+      } else {
+        let p = _schedCache.tgtP.get(key);
+        if (!p) {
+          p = getDoc(doc(db, 'monthly_targets', key)).then(snap => {
+            const r = snap.exists() ? { exists: true, data: snap.data() } : { exists: false };
+            _schedCache.tgt.set(key, { ts: Date.now(), raw: r });
+            return r;
+          }).finally(() => _schedCache.tgtP.delete(key));
+          _schedCache.tgtP.set(key, p);
+        }
+        raw = await p;
+      }
+      if (raw.exists) {
+        const d = raw.data;
         return {
           targetCount: typeof d.targetCount === 'number' ? d.targetCount : getStudentDefaultTarget(student),
           locked: d.locked === true,
@@ -3553,14 +3933,16 @@ async function loadStudent() {
 
   async function saveMonthlyTarget(year, month, student, targetCount, locked) {
     const key = scheduleMonthKey(year, month);
-    await setDoc(doc(db, 'monthly_targets', monthlyTargetKey(year, month, student.id)), {
+    const data = {
       month: key,
       studentId: student.id,
       studentName: student.name,
       targetCount: parseInt(targetCount) || 0,
       locked: locked === true,
       updatedAt: Timestamp.now()
-    });
+    };
+    await setDoc(doc(db, 'monthly_targets', monthlyTargetKey(year, month, student.id)), data);
+    _schedCache.tgt.set(monthlyTargetKey(year, month, student.id), { ts: Date.now(), raw: { exists: true, data } });
   }
 
   async function updateMonthlyTargetUI() {
@@ -3638,29 +4020,47 @@ async function loadStudent() {
 
   async function loadParentSched() {
     if (!curStudent) return;
-    $('p-cal-title').textContent = pCalY+'년 '+(pCalM+1)+'월';
-    const published = await isSchedulePublished(pCalY, pCalM, curStudent.id);
+    const req = ++pCalReqId;
+    const sid = curStudent.id, y = pCalY, m = pCalM;
+    $('p-cal-title').textContent = y+'년 '+(m+1)+'월';
+    const stopSpin = calSpinStart('p-cal-grid');
+    const evts = {};
+    let published = false, slots = [], stuData = {};
+    try {
+      const [pubRes, slotRes, stuRes] = await Promise.all([
+        isSchedulePublished(y, m, sid),
+        _fetchSlots(sid).catch(() => []),
+        _fetchStudentDoc(sid).catch(() => ({})),
+        loadEvts(sid, y, m, evts),
+        loadMonthlyTarget(y, m, { id: sid, monthlyTarget: curStudent.monthlyTarget || 0 })
+      ]);
+      published = pubRes; slots = slotRes || []; stuData = stuRes || {};
+    } catch(e) {}
+    if (req !== pCalReqId) { stopSpin(); return; }
     if(!published){
+      stopSpin();
       if($('p-sched-info')) $('p-sched-info').style.display='none';
-      if($('p-cal-grid')) $('p-cal-grid').innerHTML=pauseNote(curStudent, pCalY, pCalM)+'<div class="empty">아직 이 달 스케줄은 확정 전입니다.</div>';
+      if($('p-cal-grid')) $('p-cal-grid').innerHTML=pauseNote(curStudent, y, m)+'<div class="empty">아직 이 달 스케줄은 확정 전입니다.</div>';
       return;
     }
-    if(!_cache.slots){try{const snap=await getDoc(doc(db,"student_schedules",curStudent.id));_cache.slots=snap.exists()?(snap.data().weeklySlots||[]):[];}catch(e){_cache.slots=[];}} pSlots=_cache.slots;
-    await loadEvts(curStudent.id, pCalY, pCalM, pEvts);
-    const pDone=Object.values(pEvts).filter(e=>e.type==='attended'||e.type==='makeup').length;
-    const pDeducted=Object.values(pEvts).filter(e=>e.type==='absent').length;
+    pSlots = slots;
+    Object.keys(pEvts).forEach(k => delete pEvts[k]);
+    Object.assign(pEvts, evts);
+    const pDone = _sumDone(pEvts);
+    const pDeducted = _sumDeducted(pEvts);
     if(pSlots.length){
       $('p-sched-info').style.display='flex';
       try{
-        if(!_cache.studentData){const pSnap=await getDoc(doc(db,'students',curStudent.id));_cache.studentData=pSnap.exists()?pSnap.data():{};}
-        const pStudentObj={id:curStudent.id,monthlyTarget:_cache.studentData.monthlyTarget||0};
-        const {targetCount:pTarget}=await loadMonthlyTarget(pCalY,pCalM,pStudentObj);
+        const pStudentObj={id:sid,monthlyTarget:stuData.monthlyTarget||0};
+        const {targetCount:pTarget}=await loadMonthlyTarget(y,m,pStudentObj);
+        if (req !== pCalReqId) { stopSpin(); return; }
         const pRemain=pTarget-(pDone+pDeducted);
         if($('p-inf-target')) { $('p-inf-target').textContent=pTarget?pTarget+'회':'미설정'; $('p-inf-done').textContent=pDone+'회'; $('p-inf-remain').textContent=pTarget?(pRemain)+'회':'-'; $('p-inf-remain').style.color=pRemain>0?'var(--danger)':'var(--ok)'; }
       }catch(e){}
     } else if($('p-sched-info')) $('p-sched-info').style.display='none';
-    applyPauseToInfo('p-inf', curStudent, pCalY, pCalM);
-    renderCal('p-cal-grid','p-cal-title', pCalY, pCalM, pSlots, pEvts, false);
+    applyPauseToInfo('p-inf', curStudent, y, m);
+    renderCal('p-cal-grid','p-cal-title', y, m, pSlots, pEvts, false);
+    stopSpin();
   }
   window.pCalPrev = async()=>{ if(pCalY===2026&&pCalM===4) return; pCalM--;if(pCalM<0){pCalM=11;pCalY--;} await loadParentSched(); };
   window.pCalNext = async()=>{ pCalM++;if(pCalM>11){pCalM=0;pCalY++;} await loadParentSched(); };
@@ -3668,29 +4068,47 @@ async function loadStudent() {
   // Student schedule
   async function loadStudentSched() {
     if (!curStudent) return;
-    $('s-cal-title').textContent = sCalY+'년 '+(sCalM+1)+'월';
-    const published = await isSchedulePublished(sCalY, sCalM, curStudent.id);
+    const req = ++sCalReqId;
+    const sid = curStudent.id, y = sCalY, m = sCalM;
+    $('s-cal-title').textContent = y+'년 '+(m+1)+'월';
+    const stopSpin = calSpinStart('s-cal-grid');
+    const evts = {};
+    let published = false, slots = [], stuData = {};
+    try {
+      const [pubRes, slotRes, stuRes] = await Promise.all([
+        isSchedulePublished(y, m, sid),
+        _fetchSlots(sid).catch(() => []),
+        _fetchStudentDoc(sid).catch(() => ({})),
+        loadEvts(sid, y, m, evts),
+        loadMonthlyTarget(y, m, { id: sid, monthlyTarget: curStudent.monthlyTarget || 0 })
+      ]);
+      published = pubRes; slots = slotRes || []; stuData = stuRes || {};
+    } catch(e) {}
+    if (req !== sCalReqId) { stopSpin(); return; }
     if(!published){
+      stopSpin();
       if($('s-sched-info')) $('s-sched-info').style.display='none';
-      if($('s-cal-grid')) $('s-cal-grid').innerHTML=pauseNote(curStudent, sCalY, sCalM)+'<div class="empty">아직 이 달 스케줄은 확정 전입니다.</div>';
+      if($('s-cal-grid')) $('s-cal-grid').innerHTML=pauseNote(curStudent, y, m)+'<div class="empty">아직 이 달 스케줄은 확정 전입니다.</div>';
       return;
     }
-    try { const snap = await getDoc(doc(db,'student_schedules',curStudent.id)); sSlots = snap.exists()?(snap.data().weeklySlots||[]):[]; } catch(e){sSlots=[];}
-    await loadEvts(curStudent.id, sCalY, sCalM, sEvts);
-    const sDone=Object.values(sEvts).filter(e=>e.type==='attended'||e.type==='makeup').length;
-    const sDeducted=Object.values(sEvts).filter(e=>e.type==='absent').length;
+    sSlots = slots;
+    Object.keys(sEvts).forEach(k => delete sEvts[k]);
+    Object.assign(sEvts, evts);
+    const sDone = _sumDone(sEvts);
+    const sDeducted = _sumDeducted(sEvts);
     if(sSlots.length){
       $('s-sched-info').style.display='flex';
       try{
-        const sSnap=await getDoc(doc(db,'students',curStudent.id));
-        const sStudentObj={id:curStudent.id,monthlyTarget:sSnap.exists()?(sSnap.data().monthlyTarget||0):0};
-        const {targetCount:sTarget}=await loadMonthlyTarget(sCalY,sCalM,sStudentObj);
+        const sStudentObj={id:sid,monthlyTarget:stuData.monthlyTarget||0};
+        const {targetCount:sTarget}=await loadMonthlyTarget(y,m,sStudentObj);
+        if (req !== sCalReqId) { stopSpin(); return; }
         const sRemain=sTarget-(sDone+sDeducted);
         if($('s-inf-target')){ $('s-inf-target').textContent=sTarget?sTarget+'회':'미설정'; $('s-inf-done').textContent=sDone+'회'; $('s-inf-remain').textContent=sTarget?sRemain+'회':'-'; $('s-inf-remain').style.color=sRemain>0?'var(--danger)':'var(--ok)'; }
       }catch(e){}
     } else if($('s-sched-info')) $('s-sched-info').style.display='none';
-    applyPauseToInfo('s-inf', curStudent, sCalY, sCalM);
-    renderCal('s-cal-grid','s-cal-title', sCalY, sCalM, sSlots, sEvts, false);
+    applyPauseToInfo('s-inf', curStudent, y, m);
+    renderCal('s-cal-grid','s-cal-title', y, m, sSlots, sEvts, false);
+    stopSpin();
   }
   window.sCalPrev = async()=>{ if(sCalY===2026&&sCalM===4) return; sCalM--;if(sCalM<0){sCalM=11;sCalY--;} await loadStudentSched(); };
   window.sCalNext = async()=>{ sCalM++;if(sCalM>11){sCalM=0;sCalY++;} await loadStudentSched(); };
@@ -4015,8 +4433,7 @@ async function loadStudent() {
   async function selectStSchedStudent(s){
     stSchedSel=s; stSchedSlots=[]; stSchedLoaded=false;
     try{
-      const snap=await getDoc(doc(db,'student_schedules',s.id));
-      if(snap.exists()) stSchedSlots=[...(snap.data().weeklySlots||[])];
+      stSchedSlots = (await _fetchSlots(s.id)).map(sl => ({ ...sl }));
       stSchedLoaded=true;
       try { localStorage.setItem('schedule_backup_'+s.id, JSON.stringify(stSchedSlots)); } catch(e) {}
     }catch(e){
@@ -4065,6 +4482,7 @@ async function loadStudent() {
     if(!stSchedLoaded){ alert('기존 스케줄을 정상적으로 불러오지 못해서 저장을 막았습니다. 새로고침 후 다시 시도하세요.'); return; }
     try{
       await setDoc(doc(db,'student_schedules',stSchedSel.id),{weeklySlots:stSchedSlots, updatedAt:Timestamp.now()},{merge:true});
+      _schedCache.slots.set(stSchedSel.id, { ts: Date.now(), slots: stSchedSlots.map(sl => ({ ...sl })) });
       try { localStorage.setItem('schedule_backup_'+stSchedSel.id, JSON.stringify(stSchedSlots)); } catch(e) {}
       $('st-sched-ok').textContent='저장됐어요!'; $('st-sched-ok').style.display='block';
       setTimeout(()=>$('st-sched-ok').style.display='none',2500);
@@ -4152,7 +4570,7 @@ async function loadStudent() {
     const pvPosts=sgSnap.docs.filter(d=>{const m=d.data();return m.studentId===pvSel.id&&m.thread===pvThread;}).map(d=>({id:d.id,...d.data()}));
     $('pv-sg-posts').innerHTML=renderPosts(pvPosts,'preview');
     // schedule
-    try{ const snap=await getDoc(doc(db,'student_schedules',pvSel.id)); pvSlots=snap.exists()?(snap.data().weeklySlots||[]):[];}catch(e){pvSlots=[];}
+    try{ pvSlots = await _fetchSlots(pvSel.id); }catch(e){pvSlots=[];}
     await renderPreviewSchedule();
     if(pvRole==='parent') await refreshPvParentNotifications();
     await renderUserHome('preview');
@@ -4191,23 +4609,41 @@ async function loadStudent() {
 
   async function renderPreviewSchedule(){
     if(!pvSel) return;
-    $('pv-cal-title').textContent=pvCalY+'년 '+(pvCalM+1)+'월';
-    const published=await isSchedulePublished(pvCalY,pvCalM,pvSel.id);
+    const req = ++pvCalReqId;
+    const sid = pvSel.id, y = pvCalY, m = pvCalM;
+    $('pv-cal-title').textContent=y+'년 '+(m+1)+'월';
+    const stopSpin = calSpinStart('pv-cal-grid');
+    const evts = {};
+    let published = false, slots = [];
+    try {
+      const [pubRes, slotRes] = await Promise.all([
+        isSchedulePublished(y, m, sid),
+        _fetchSlots(sid).catch(() => []),
+        loadEvts(sid, y, m, evts),
+        loadMonthlyTarget(y, m, pvSel)
+      ]);
+      published = pubRes; slots = slotRes || [];
+    } catch(e) {}
+    if (req !== pvCalReqId) { stopSpin(); return; }
     if(!published){
+      stopSpin();
       if($('pv-sched-info')) $('pv-sched-info').style.display='none';
-      if($('pv-cal-grid')) $('pv-cal-grid').innerHTML=pauseNote(studentById(pvSel.id), pvCalY, pvCalM)+'<div class="empty">아직 이 달 스케줄은 확정 전입니다.</div>';
+      if($('pv-cal-grid')) $('pv-cal-grid').innerHTML=pauseNote(studentById(sid), y, m)+'<div class="empty">아직 이 달 스케줄은 확정 전입니다.</div>';
       return;
     }
+    pvSlots = slots;
     Object.keys(pvEvts).forEach(k=>delete pvEvts[k]);
-    await loadEvts(pvSel.id,pvCalY,pvCalM,pvEvts);
-    renderCal('pv-cal-grid','pv-cal-title',pvCalY,pvCalM,pvSlots,pvEvts,false);
-    const pvDone=Object.values(pvEvts).filter(e=>e.type==='attended'||e.type==='makeup').length;
-    const pvDeducted=Object.values(pvEvts).filter(e=>e.type==='absent').length;
-    const {targetCount:pvTarget}=await loadMonthlyTarget(pvCalY,pvCalM,pvSel);
+    Object.assign(pvEvts, evts);
+    renderCal('pv-cal-grid','pv-cal-title',y,m,pvSlots,pvEvts,false);
+    const pvDone = _sumDone(pvEvts);
+    const pvDeducted = _sumDeducted(pvEvts);
+    const {targetCount:pvTarget}=await loadMonthlyTarget(y,m,pvSel);
+    if (req !== pvCalReqId) { stopSpin(); return; }
     const pvRemain=pvTarget-(pvDone+pvDeducted);
     if($('pv-sched-info')) $('pv-sched-info').style.display='flex';
     if($('pv-inf-target')){ $('pv-inf-target').textContent=pvTarget?pvTarget+'회':'미설정'; $('pv-inf-done').textContent=pvDone+'회'; $('pv-inf-remain').textContent=pvTarget?pvRemain+'회':'-'; $('pv-inf-remain').style.color=pvRemain>0?'var(--danger)':'var(--ok)'; }
-    applyPauseToInfo('pv-inf', studentById(pvSel.id), pvCalY, pvCalM);
+    applyPauseToInfo('pv-inf', studentById(sid), y, m);
+    stopSpin();
   }
 
   window.pvCalPrev=async()=>{ if(pvCalY===2026&&pvCalM===4) return; pvCalM--;if(pvCalM<0){pvCalM=11;pvCalY--;} await renderPreviewSchedule(); };
@@ -5175,6 +5611,7 @@ async function writePauses(id, mutate) {
   await refreshStudents();
 }
 async function refreshStudents() {
+  _schedCache.stu.clear(); _schedCache.stuP.clear();
   await loadStudents();
   await loadSchedMap();
   renderStudentsList(); buildChips(); buildSchedChips(); buildStSchedChips(); buildPvChips(); buildSgChips();
@@ -5495,8 +5932,7 @@ async function renderUserHome(who) {
   const stale = () => homeState[who] !== stamp;
   let slots = [];
   try {
-    const snap = await getDoc(doc(db, 'student_schedules', st.id));
-    slots = snap.exists() ? (snap.data().weeklySlots || []) : [];
+    slots = await _fetchSlots(st.id);
   } catch(e) {}
 
   if (!paused) {
@@ -5514,9 +5950,9 @@ async function renderUserHome(who) {
     if (await isSchedulePublished(y, m, st.id)) {
       const evts = {};
       await loadEvts(st.id, y, m, evts);
-      const done = Object.values(evts).filter(e => e.type === 'attended' || e.type === 'makeup').length;
-      const full = await getDoc(doc(db, 'students', st.id));
-      const { targetCount } = await loadMonthlyTarget(y, m, { id: st.id, monthlyTarget: full.exists() ? (full.data().monthlyTarget || 0) : 0 });
+      const done = _sumDone(evts);
+      const fullData = await _fetchStudentDoc(st.id);
+      const { targetCount } = await loadMonthlyTarget(y, m, { id: st.id, monthlyTarget: fullData.monthlyTarget || 0 });
       attend = progressBar('출석', done, targetCount, '회', `${done}회`);
     } else attend = progressBar('출석', 0, 0, '', '스케줄 확정 전');
   } catch(e) { attend = progressBar('출석', 0, 0, '', '불러오지 못함'); }
@@ -5680,9 +6116,12 @@ window._homeMark = async (sid, type) => {
     const hasSlot = (schedMap[sid] || []).some(sl => sl.day === new Date().getDay() && (!isTeacherMode() || teacherOf(sl).id === adminSession.tid));
     const next = ev?.type === type ? (hasSlot ? null : 'scheduled') : type;
     for (const id of (ev?.ids || [])) await deleteDoc(doc(db, 'schedule_events', id));
+    _schedEvPatchRemove(sid, ev?.ids || []);
     if (next) {
       const safeId = evDocId(sid, ds);
-      await setDoc(doc(db, 'schedule_events', safeId), { studentId: sid, studentName: s.name, date: ds, type: next, manual: true, ...(isTeacherMode() ? { teacher: adminSession.tid, teacherName: authorName() } : {}), updatedAt: Timestamp.now() }, { merge: false });
+      const docData = { studentId: sid, studentName: s.name, date: ds, type: next, manual: true, ...(isTeacherMode() ? { teacher: adminSession.tid, teacherName: authorName() } : {}), updatedAt: Timestamp.now() };
+      await setDoc(doc(db, 'schedule_events', safeId), docData, { merge: false });
+      _schedEvPatchPut(sid, safeId, docData);
     }
   } catch(e) { alert('출석 저장에 실패했어요. 다시 눌러주세요.'); }
   finally { marking = false; await renderAdminHome(); }
